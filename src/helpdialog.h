@@ -42,7 +42,7 @@ class HelpDialog : public QDialog
     Q_OBJECT
 
 public:
-    HelpDialog(QWidget *parent = Q_NULLPTR,
+    HelpDialog(QWidget *parent = NULL,
                QString title = QString(),
                QString html = QString(),
                QString css = QString(),

@@ -32,8 +32,10 @@
 
 #include "imageview.h"
 #include <QMimeData>
-#include <QMimeDatabase>
-#include <QMimeType>
+//#include <QMimeDatabase>
+//#include <QMimeType>
+#include <QMimeData>
+#include <QUrl>
 #include <QSettings>
 
 ImageView::ImageView(QWidget* parent) : QGraphicsView(parent)
@@ -54,7 +56,7 @@ ImageView::ImageView(QWidget* parent) : QGraphicsView(parent)
 void ImageView::wheelEvent(QWheelEvent* event) {
     setTransformationAnchor(QGraphicsView::AnchorUnderMouse);
     double scaleFactor = 1.15;
-    if(event->angleDelta().y() > 0) { // up
+    if(event->delta() > 0) { // up
         fit = false;
         scale(scaleFactor, scaleFactor);
         emit myZoom(scaleFactor, scaleFactor);
@@ -99,10 +101,20 @@ void ImageView::dropEvent(QDropEvent *event)
     if (!mimeData->hasUrls()) { return; }
     if (mimeData->urls().at(0).isEmpty()) { return; }
     QUrl url = mimeData->urls().at(0);
-    QMimeDatabase db;
+
+    if (url.toLocalFile().endsWith(".jpg", Qt::CaseInsensitive) ||
+        url.toLocalFile().endsWith(".jpeg", Qt::CaseInsensitive) ||
+        url.toLocalFile().endsWith(".tif", Qt::CaseInsensitive) ||
+        url.toLocalFile().endsWith(".tiff", Qt::CaseInsensitive) ||
+        url.toLocalFile().endsWith(".png", Qt::CaseInsensitive)) {
+        emit openImage(url.toLocalFile());
+    } else if(url.toLocalFile().endsWith(".icc", Qt::CaseInsensitive)) {
+        emit openProfile(url.toLocalFile());
+    }
+    /*QMimeDatabase db;
     QMimeType type = db.mimeTypeForFile(url.toLocalFile());
     if (type.name().startsWith("image")) { emit openImage(url.toLocalFile()); }
-    else if (type.name().contains("iccprofile")) { emit openProfile(url.toLocalFile()); }
+    else if (type.name().contains("iccprofile")) { emit openProfile(url.toLocalFile()); }*/
 }
 
 void ImageView::resizeEvent(QResizeEvent */*event*/)

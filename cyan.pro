@@ -56,7 +56,7 @@ OBJECTS_DIR = $${DESTDIR}/.obj
 MOC_DIR = $${DESTDIR}/.moc
 RCC_DIR = $${DESTDIR}/.qrc
 
-QT += widgets concurrent
+QT += core gui concurrent
 TEMPLATE = app
 
 CONFIG += c++11
@@ -137,11 +137,11 @@ mac {
     ICON = res/Cyan.icns
     QMAKE_INFO_PLIST = res/Info.plist
     # ugly workaround for static build:
-    QMAKE_MACOSX_DEPLOYMENT_TARGET = $${OSX_COMPAT}
-    QMAKE_CFLAGS += -fopenmp
-    QMAKE_CXXFLAGS += -fopenmp
-    QMAKE_LFLAGS += -lomp -liconv
-    LIBS += -L /opt/local/lib/libomp
+    #QMAKE_MACOSX_DEPLOYMENT_TARGET = $${OSX_COMPAT}
+    #QMAKE_CFLAGS += -fopenmp
+    #QMAKE_CXXFLAGS += -fopenmp
+    #QMAKE_LFLAGS += -lomp -liconv
+    #LIBS += -L /opt/local/lib/libomp
 }
 
 win32 {

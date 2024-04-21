@@ -44,7 +44,7 @@ class ProfileDialog : public QDialog
     Q_OBJECT
 
 public:
-    ProfileDialog(QWidget *parent = Q_NULLPTR,
+    ProfileDialog(QWidget *parent = NULL,
                   const QString &inputProfile = QString());
     QLineEdit *profileFileName;
     QLineEdit *profileDescription;

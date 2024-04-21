@@ -68,7 +68,7 @@ class Cyan : public QMainWindow
     Q_OBJECT
 
 public:
-    Cyan(QWidget *parent = Q_NULLPTR);
+    Cyan(QWidget *parent = NULL);
     ~Cyan();
 
 signals:

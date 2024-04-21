@@ -46,7 +46,7 @@ class ImageView : public QGraphicsView
     Q_OBJECT
 
 public:
-    explicit ImageView(QWidget* parent = Q_NULLPTR);
+    explicit ImageView(QWidget* parent = NULL);
     bool fit;
 
 signals:

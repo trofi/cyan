@@ -35,7 +35,7 @@
 
 FXX::FXX()
 {
-    Magick::InitializeMagick(nullptr);
+    Magick::InitializeMagick(NULL);
 }
 
 FXX::Image FXX::readImage(const std::string &file,
@@ -455,7 +455,7 @@ bool FXX::editProfile(std::string file,
 {
     bool result = false;
     if (!file.empty()) {
-        cmsHPROFILE lcmsProfile = nullptr;
+        cmsHPROFILE lcmsProfile = NULL;
         lcmsProfile = cmsOpenProfileFromFile(file.c_str(), "w");
         if (lcmsProfile) {
             cmsContext ContextID = cmsGetProfileContextID(lcmsProfile);
@@ -520,7 +520,7 @@ std::string FXX::getProfileTag(cmsHPROFILE profile,
             cmsSelectedType = cmsInfoDescription;
         }
         size = cmsGetProfileInfoASCII(profile, cmsSelectedType,
-                                      "en", "US", nullptr, 0);
+                                      "en", "US", NULL, 0);
         if (size > 0) {
             std::vector<char> buffer(size);
             cmsUInt32Number newsize = cmsGetProfileInfoASCII(profile, cmsSelectedType,

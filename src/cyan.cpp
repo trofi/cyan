@@ -51,8 +51,8 @@
 #include <QStyleFactory>
 #include <QHeaderView>
 #include <QMimeData>
-#include <QMimeDatabase>
-#include <QMimeType>
+//#include <QMimeDatabase>
+//#include <QMimeType>
 #include <QTreeWidgetItem>
 #include <qtconcurrentrun.h>
 
@@ -72,35 +72,35 @@ extern "C" WINBASEAPI BOOL WINAPI GetPhysicallyInstalledSystemMemory (PULONGLONG
 
 Cyan::Cyan(QWidget *parent)
     : QMainWindow(parent)
-    , scene(Q_NULLPTR)
-    , view(Q_NULLPTR)
-    , mainBar(Q_NULLPTR)
-    , profileBar(Q_NULLPTR)
-    , rgbProfile(Q_NULLPTR)
-    , cmykProfile(Q_NULLPTR)
-    , grayProfile(Q_NULLPTR)
-    , inputProfile(Q_NULLPTR)
-    , outputProfile(Q_NULLPTR)
-    , monitorProfile(Q_NULLPTR)
-    , renderingIntent(Q_NULLPTR)
-    , blackPoint(Q_NULLPTR)
-    , menuBar(Q_NULLPTR)
-    , fileMenu(Q_NULLPTR)
-    , helpMenu(Q_NULLPTR)
-    , openImageAction(Q_NULLPTR)
-    , saveImageAction(Q_NULLPTR)
-    , infoImageAction(Q_NULLPTR)
-    , quitAction(Q_NULLPTR)
-    , exportEmbeddedProfileAction(Q_NULLPTR)
-    , bitDepth(Q_NULLPTR)
+    , scene(NULL)
+    , view(NULL)
+    , mainBar(NULL)
+    , profileBar(NULL)
+    , rgbProfile(NULL)
+    , cmykProfile(NULL)
+    , grayProfile(NULL)
+    , inputProfile(NULL)
+    , outputProfile(NULL)
+    , monitorProfile(NULL)
+    , renderingIntent(NULL)
+    , blackPoint(NULL)
+    , menuBar(NULL)
+    , fileMenu(NULL)
+    , helpMenu(NULL)
+    , openImageAction(NULL)
+    , saveImageAction(NULL)
+    , infoImageAction(NULL)
+    , quitAction(NULL)
+    , exportEmbeddedProfileAction(NULL)
+    , bitDepth(NULL)
     , ignoreConvertAction(false)
-    , progBar(Q_NULLPTR)
-    , prefsMenu(Q_NULLPTR)
+    , progBar(NULL)
+    , prefsMenu(NULL)
     , nativeStyle(false)
-    , qualityBox(Q_NULLPTR)
+    , qualityBox(NULL)
     , activeLayer(-1)
-    , selectedLayer(Q_NULLPTR)
-    , selectedLayerLabel(Q_NULLPTR)
+    , selectedLayer(NULL)
+    , selectedLayerLabel(NULL)
 {
     // get style settings
     QSettings settings;
@@ -110,7 +110,7 @@ Cyan::Cyan(QWidget *parent)
 
     // style app
     if (!nativeStyle) {
-        qApp->setStyle(QStyleFactory::create("fusion"));
+        qApp->setStyle(QStyleFactory::create("plastique"));
         QPalette palette;
         palette.setColor(QPalette::Window, QColor(53,53,53));
         palette.setColor(QPalette::WindowText, Qt::white);
@@ -586,11 +586,21 @@ void Cyan::openImageDialog()
                                            " (*.png *.jpg *.jpeg *.tif *.tiff *.psd *.xcf *.icc *.icm)")
                                         .arg(tr("Image files")));
     if (!file.isEmpty()) {
-        QMimeDatabase db;
-        QMimeType type = db.mimeTypeForFile(file);
-        if (type.name().startsWith("image")) { openImage(file); }
-        else if (type.name().contains("iccprofile")) { openProfile(file); }
+        //QMimeDatabase db;
+        //QMimeType type = db.mimeTypeForFile(file);
+        //if (type.name().startsWith("image")) { openImage(file); }
+        //else if (type.name().contains("iccprofile")) { openProfile(file); }
         QFileInfo imageFile(file);
+        if (imageFile.suffix().endsWith("jpg", Qt::CaseInsensitive) ||
+            imageFile.suffix().endsWith("jpeg", Qt::CaseInsensitive) ||
+            imageFile.suffix().endsWith("tif", Qt::CaseInsensitive) ||
+            imageFile.suffix().endsWith("tiff", Qt::CaseInsensitive) ||
+            imageFile.suffix().endsWith("png", Qt::CaseInsensitive)) {
+            openImage(file);
+        } else if(imageFile.suffix().endsWith("icc", Qt::CaseInsensitive)) {
+            openProfile(file);
+        }
+
         settings.setValue("lastDir",
                           imageFile.absoluteDir().absolutePath());
     }
@@ -1288,6 +1298,7 @@ void Cyan::bitDepthChanged(int index)
 
 void Cyan::gimpPlugin()
 {
+/*
     QStringList versions,folders,gimps;
     versions << "2.4" << "2.6" << "2.7" << "2.8" << "2.9" << "2.10" << "2.99" << "3.0";
     gimps << ".gimp-" << ".config/GIMP-AppImage/" << ".config/GIMP/" << "AppData/Roaming/GIMP/" << "Library/Application Support/GIMP/" << ".var/app/org.gimp.GIMP/config/GIMP/";
@@ -1362,6 +1373,7 @@ void Cyan::gimpPlugin()
         }
     }
     if (reloadPlug) { gimpPlugin(); }
+*/
 }
 
 void Cyan::openProfile(QString file)
@@ -1570,7 +1582,7 @@ void Cyan::handleReadWatcher()
         getConvertProfiles();
         QFileInfo fileinfo(QString::fromStdString(image.filename));
         setWindowTitle(fileinfo.fileName());
-        if (!monitorProfile->currentData().toString().isEmpty()) { updateImage(); }
+        if (!monitorProfile->itemData(monitorProfile->currentIndex()).toString().isEmpty()) { updateImage(); }
     } else {
         QMessageBox::warning(this, tr("Image error"),
                              QString::fromStdString(image.error));

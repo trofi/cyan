@@ -37,11 +37,11 @@
 
 ProfileDialog::ProfileDialog(QWidget *parent, const QString &inputProfile)
     : QDialog(parent)
-    , profileFileName(Q_NULLPTR)
-    , profileDescription(Q_NULLPTR)
-    , profileCopyright(Q_NULLPTR)
-    , profileSaveButton(Q_NULLPTR)
-    , profileCloseButton(Q_NULLPTR)
+    , profileFileName(NULL)
+    , profileDescription(NULL)
+    , profileCopyright(NULL)
+    , profileSaveButton(NULL)
+    , profileCloseButton(NULL)
 {
     setWindowTitle(tr("Edit Color Profile"));
     setWindowIcon(QIcon(":/cyan.png"));

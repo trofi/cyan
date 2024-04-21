@@ -42,7 +42,7 @@ HelpDialog::HelpDialog(QWidget *parent,
                        QString css,
                        bool enableCloseButton)
     : QDialog(parent)
-    , browser(Q_NULLPTR)
+    , browser(NULL)
 {
     setWindowTitle(title);
     setWindowIcon(QIcon(":/cyan.png"));
